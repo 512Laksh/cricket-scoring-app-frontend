@@ -1,0 +1,141 @@
+.over-history {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.over-history-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.over-history-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    padding: 8px 0;
+}
+
+.over-history-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 4px;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
+.over-history-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.over-history-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.over-history-scroll::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+.over-group {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: fit-content;
+    padding: 6px 10px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.over-number {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.over-balls {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.over-runs {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ball-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0 4px;
+    color: #fff;
+    line-height: 1;
+}
+
+/* Dot ball */
+.ball-dot {
+    background: #6b7280;
+}
+
+/* Run scored */
+.ball-run {
+    background: #3b82f6;
+}
+
+/* Four */
+.ball-four {
+    background: #10b981;
+}
+
+/* Six */
+.ball-six {
+    background: #8b5cf6;
+}
+
+/* Wicket */
+.ball-wicket {
+    background: #ef4444;
+}
+
+/* Wide / No-ball */
+.ball-extra {
+    background: #f59e0b;
+    color: #78350f;
+}
+
+/* Bye / Leg-bye */
+.ball-bye {
+    background: #64748b;
+    color: #f1f5f9;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .ball-dot {
+    background: #4b5563;
+}
+
+[data-theme="dark"] .ball-extra {
+    background: #b45309;
+    color: #fef3c7;
+}

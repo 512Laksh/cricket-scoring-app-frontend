@@ -1,0 +1,504 @@
+.toss-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+}
+
+.toss-modal {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 32px 24px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+    animation: modalIn 0.3s ease-out;
+    overflow: hidden;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Progress dots */
+.toss-progress {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+}
+
+.progress-dot.active {
+    background: var(--primary);
+}
+
+.progress-dot.current {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--primary);
+}
+
+/* Step animations */
+.toss-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.step-enter {
+    animation: stepIn 0.35s ease-out;
+}
+
+@keyframes stepIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toss-icon {
+    font-size: 3.5rem;
+    margin-bottom: 12px;
+}
+
+.toss-icon.bounce {
+    animation: bounceIcon 1s ease infinite;
+}
+
+.toss-icon.tada {
+    animation: tadaIcon 0.8s ease;
+}
+
+@keyframes bounceIcon {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes tadaIcon {
+    0% {
+        transform: scale(1);
+    }
+
+    20% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    40% {
+        transform: scale(1.2) rotate(5deg);
+    }
+
+    60% {
+        transform: scale(1.1) rotate(-3deg);
+    }
+
+    80% {
+        transform: scale(1.1) rotate(3deg);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.toss-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.toss-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* Step 1: Team selection */
+.team-select-grid {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.team-select-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 12px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+}
+
+.team-select-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.team-select-btn:active {
+    transform: translateY(0);
+}
+
+.team-emoji {
+    font-size: 2rem;
+}
+
+.team-btn-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.vs-badge {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+/* Step 2: Call */
+.call-grid {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.call-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 12px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text);
+}
+
+.call-btn:hover {
+    border-color: var(--primary);
+}
+
+.call-btn.selected {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, var(--bg));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.call-icon {
+    font-size: 2.2rem;
+}
+
+.call-label {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.toss-action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 80%, #000));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+}
+
+.toss-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+.toss-action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.toss-back-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 12px;
+    padding: 4px 8px;
+}
+
+.toss-back-btn:hover {
+    color: var(--text);
+}
+
+/* Step 3: Coin flip */
+.flip-arena {
+    width: 120px;
+    height: 120px;
+    perspective: 600px;
+    margin: 16px auto;
+}
+
+.coin-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.coin-3d.flipping {
+    animation: coinFlip3D 0.6s linear infinite;
+}
+
+.coin-3d.landed {
+    animation: coinLand 0.5s ease-out forwards;
+}
+
+@keyframes coinFlip3D {
+    0% {
+        transform: rotateY(0deg) rotateX(0deg);
+    }
+
+    25% {
+        transform: rotateY(180deg) rotateX(30deg);
+    }
+
+    50% {
+        transform: rotateY(360deg) rotateX(0deg);
+    }
+
+    75% {
+        transform: rotateY(540deg) rotateX(-30deg);
+    }
+
+    100% {
+        transform: rotateY(720deg) rotateX(0deg);
+    }
+}
+
+@keyframes coinLand {
+    0% {
+        transform: rotateY(0deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotateY(180deg) scale(1.05);
+    }
+
+    100% {
+        transform: rotateY(0deg) scale(1);
+    }
+}
+
+.coin-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 2.5rem;
+    font-weight: 900;
+    backface-visibility: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), inset 0 2px 8px rgba(255, 255, 255, 0.3);
+}
+
+.coin-heads {
+    background: linear-gradient(145deg, #fbbf24, #d97706, #f59e0b);
+    color: #78350f;
+}
+
+.coin-tails {
+    background: linear-gradient(145deg, #94a3b8, #64748b, #94a3b8);
+    color: #1e293b;
+    transform: rotateY(180deg);
+}
+
+.flip-text {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    animation: pulse 0.8s ease infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Result reveal */
+.result-reveal {
+    animation: revealIn 0.5s ease-out;
+}
+
+@keyframes revealIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.result-badge.win {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+}
+
+.result-badge.lose {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+}
+
+.winner-announce {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.result-detail {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+/* Step 4: Decision */
+.decision-grid {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.decision-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px 12px;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.25s;
+    color: var(--text);
+}
+
+.decision-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.bat-btn:hover {
+    border-color: #10b981;
+    background: color-mix(in srgb, #10b981 8%, var(--bg));
+}
+
+.bowl-btn:hover {
+    border-color: #3b82f6;
+    background: color-mix(in srgb, #3b82f6 8%, var(--bg));
+}
+
+.decision-icon {
+    font-size: 2.5rem;
+}
+
+.decision-label {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.decision-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.loading-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+/* Step 5: final summary */
+.final-summary {
+    background: color-mix(in srgb, var(--primary) 8%, var(--bg));
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.final-message {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+}

@@ -1,0 +1,251 @@
+.scorecard-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.sc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.sc-close {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    transition: all 0.15s;
+}
+
+.sc-close:hover {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.sc-empty {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px;
+    font-size: 0.85rem;
+}
+
+.sc-result {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #78350f;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Innings tabs */
+.sc-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 8px;
+    border: none;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+    color: var(--text-secondary);
+}
+
+.sc-tab.active {
+    background: var(--surface);
+    border-bottom-color: var(--primary);
+    color: var(--text);
+}
+
+.sc-tab:hover:not(.active) {
+    background: color-mix(in srgb, var(--surface) 50%, var(--bg));
+}
+
+.sc-tab-team {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sc-tab-score {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Sections */
+.sc-section {
+    padding: 0;
+}
+
+.sc-section-title {
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+}
+
+.sc-section-title.fow-title {
+    background: color-mix(in srgb, #ef4444 6%, var(--bg));
+}
+
+/* Table */
+.sc-table-wrap {
+    overflow-x: auto;
+}
+
+.sc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.sc-table thead tr {
+    background: var(--bg);
+}
+
+.sc-table th {
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.sc-th-name {
+    text-align: left !important;
+    min-width: 120px;
+}
+
+.sc-table td {
+    padding: 10px 10px;
+    text-align: center;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.sc-name-cell {
+    text-align: left !important;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.sc-player-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text);
+}
+
+.sc-how-out {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.sc-not-out .sc-player-name {
+    color: var(--primary);
+}
+
+.sc-bold {
+    font-weight: 700;
+}
+
+/* Extras & Total */
+.sc-extras-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 16px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-extras-label {
+    font-weight: 600;
+}
+
+.sc-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    background: color-mix(in srgb, var(--primary) 5%, var(--bg));
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-total-score {
+    color: var(--primary);
+}
+
+/* Yet to bat */
+.sc-yet-to-bat {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.sc-ytb-label {
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.sc-ytb-name {
+    color: var(--text);
+}
+
+/* Fall of wickets */
+.sc-fow {
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.sc-fow-item {
+    font-weight: 600;
+}
+
+.sc-fow-detail {
+    font-weight: 400;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}

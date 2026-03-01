@@ -1,0 +1,192 @@
+.home-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 0 30px;
+}
+
+.hero-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+}
+
+.hero-sub {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.hero-btn {
+    padding: 14px 24px;
+    font-size: 1rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Join Section */
+.join-section {
+    margin: 20px 0;
+}
+
+.join-section h3 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.join-row {
+    display: flex;
+    gap: 8px;
+}
+
+.join-row .input {
+    flex: 1;
+}
+
+/* Matches Section */
+.matches-section {
+    margin-top: 24px;
+}
+
+.matches-section h3 {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.loading-text,
+.empty-text {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 20px;
+}
+
+.match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s;
+}
+
+.match-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.match-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.badge--red {
+    background: #fecaca;
+    color: #dc2626;
+}
+
+.badge--green {
+    background: #bbf7d0;
+    color: #16a34a;
+}
+
+.badge--yellow {
+    background: #fef08a;
+    color: #ca8a04;
+}
+
+.badge--blue {
+    background: #bfdbfe;
+    color: #2563eb;
+}
+
+.badge--gray {
+    background: #e5e7eb;
+    color: #6b7280;
+}
+
+[data-theme="dark"] .badge--red {
+    background: #7f1d1d;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .badge--green {
+    background: #14532d;
+    color: #86efac;
+}
+
+[data-theme="dark"] .badge--yellow {
+    background: #713f12;
+    color: #fde047;
+}
+
+[data-theme="dark"] .badge--blue {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+[data-theme="dark"] .badge--gray {
+    background: #374151;
+    color: #d1d5db;
+}
+
+.match-code {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-family: monospace;
+}
+
+.match-card-body {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.match-team {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.match-vs {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.match-overs {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}

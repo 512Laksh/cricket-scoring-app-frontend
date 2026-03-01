@@ -1,0 +1,358 @@
+.dashboard-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    padding-bottom: 100px;
+}
+
+.conn-indicator {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.conn-indicator.connected {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.conn-indicator.disconnected {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+[data-theme="dark"] .conn-indicator.connected {
+    background: #14532d;
+    color: #86efac;
+}
+
+[data-theme="dark"] .conn-indicator.disconnected {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+.loading-text {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px;
+}
+
+/* Action bar */
+.action-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+/* Select panel */
+.select-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.select-panel h4 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.select-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Scoring grid */
+.scoring-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 8px;
+}
+
+@media (min-width: 400px) {
+    .scoring-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 500px) {
+    .scoring-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* Manual score buttons (Wide, NoBall, Bye, W) */
+.score-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: #fff;
+    min-height: 52px;
+}
+
+.score-btn:active {
+    transform: scale(0.95);
+}
+
+.score-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.score-btn-orange {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.score-btn-teal {
+    background: linear-gradient(135deg, #14b8a6, #0d9488);
+}
+
+.score-btn-red {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Extras popup */
+.extras-popup {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    animation: popupIn 0.2s ease-out;
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.extras-popup h4 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.extras-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.extras-close {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 10px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.extras-close:hover {
+    background: var(--bg);
+}
+
+.btn-wicket-extra {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border-color: #fca5a5 !important;
+}
+
+[data-theme="dark"] .btn-wicket-extra {
+    background: #450a0a !important;
+    color: #fca5a5 !important;
+}
+
+/* Wicket popup */
+.wicket-popup .wicket-note {
+    font-size: 0.8rem;
+    color: #d97706;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.wicket-who label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+/* Result banner */
+.result-banner {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #78350f;
+    text-align: center;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* Previous innings */
+.prev-innings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 16px;
+}
+
+.prev-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.prev-score {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Innings break card */
+.innings-break-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.break-title {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    color: var(--text);
+}
+
+.break-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.break-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.break-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.break-target {
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+/* 2nd innings setup */
+.innings-setup-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.innings-setup-panel h3 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    color: var(--text);
+}
+
+/* Confirm panel */
+.confirm-panel {
+    background: var(--surface);
+    border: 1px solid #fbbf24;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.confirm-panel p {
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-danger {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-declare {
+    border-color: #d97706 !important;
+    color: #d97706 !important;
+}
+
+.chase-info {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.12));
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.chase-info strong {
+    color: #10b981;
+    font-size: 1.15em;
+}
